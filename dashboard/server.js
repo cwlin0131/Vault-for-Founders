@@ -150,6 +150,14 @@ function createApp(overrides) {
     const port = server.address().port;
     const url = new URL(req.url, `http://${HOST}:${port}`);
     try {
+      // Local only: a request must address this server by its own local name. This stops another
+      // website from pointing its own domain at 127.0.0.1 and reading your daily notes through the browser.
+      const host = String(req.headers.host || '').toLowerCase();
+      if (![`127.0.0.1:${port}`, `localhost:${port}`, `[::1]:${port}`].includes(host)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Forbidden: open the dashboard at http://127.0.0.1:' + port);
+      }
+
       // Writes are accepted from this page only. Another website open in your browser cannot post to 127.0.0.1.
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         const origin = req.headers.origin;
@@ -162,6 +170,7 @@ function createApp(overrides) {
           today: cfg.today || localToday(),
           source: cfg.label,
           vaultFound: fs.existsSync(cfg.dailyDir),
+          vaultDirFound: fs.existsSync(cfg.vaultDir),
           days: readLog(cfg),
           stamp: vaultStamp(cfg),
         });
@@ -227,7 +236,8 @@ if (require.main === module) {
   app.listen(cfg.port, HOST, () => {
     console.log(`Daily Log  →  http://${HOST}:${cfg.port}`);
     console.log(`reading    →  ${cfg.dailyDir}`);
-    if (!fs.existsSync(cfg.dailyDir)) console.log('             (folder not found yet; it is created on the first save)');
+    if (!fs.existsSync(cfg.vaultDir)) console.log('             (vault folder not found; set vaultPath in config.local.json)');
+    else if (!fs.existsSync(cfg.dailyDir)) console.log('             (daily folder not found yet; it is created on the first save)');
   });
 }
 

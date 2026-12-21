@@ -21,6 +21,7 @@ const CHECK = process.argv.includes('--check');
 const OUT = CHECK ? path.join(os.tmpdir(), 'daily-log-check') : path.join(__dirname, '..', 'docs');
 const TODAY = '2026-03-09'; // the last day in the sample vault, so the page looks the same on every run
 const SHOTS = CHECK ? [
+  { file: 'phone-360.png', width: 360, scale: 2, open: ['2026-03-09'] },
   { file: 'phone-390.png', width: 390, scale: 2, open: ['2026-03-09', '2026-03-04'] },
   { file: 'phone-390-editor.png', width: 390, height: 780, scale: 2, open: [], hash: '#edit/2026-03-09' },
   { file: 'laptop-1024.png', width: 1024, scale: 1, open: ['2026-03-09'] },

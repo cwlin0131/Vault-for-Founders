@@ -44,7 +44,8 @@ body.modal-open { overflow: hidden; }
 
 .sub { color: var(--ink-3); font-size: var(--fs-caption); line-height: var(--lh-caption); }
 .mono { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: var(--fs-caption); color: var(--ink-2); word-break: break-all; }
-code { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 0.92em; background: var(--neutral-soft); border-radius: 4px; padding: 0 4px; }
+code { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: var(--fs-caption); background: var(--neutral-soft); border-radius: var(--r-control); padding: 0 4px; }
+b, strong, h1 { font-weight: 600; }
 a { color: var(--accent); }
 
 .btn {
@@ -64,7 +65,7 @@ a { color: var(--accent); }
 .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn-primary:hover { background: #3a372f; border-color: #3a372f; }
 .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
-.tag { font-size: var(--fs-caption); line-height: var(--lh-caption); background: var(--warn-soft); color: var(--warn); border-radius: var(--r-control); padding: 1px 8px; white-space: nowrap; }
+.tag { font-size: var(--fs-caption); line-height: var(--lh-caption); background: var(--neutral-soft); color: var(--ink-2); border-radius: var(--r-control); padding: 1px 8px; white-space: nowrap; }
 
 /* ----- top bar ----- */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 0 12px; }
@@ -72,6 +73,7 @@ a { color: var(--accent); }
 .topbar h1 { margin: 0; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); white-space: nowrap; }
 .topbar-actions { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 #loaded-at { min-width: 96px; text-align: right; }
+#loaded-at.is-bad { color: var(--bad); font-weight: 600; white-space: normal; }
 
 .notice { border: 1px solid #ecd48a; background: var(--warn-soft); color: var(--warn); border-radius: var(--r-nested); padding: 8px 12px; margin-bottom: 12px; }
 
@@ -92,7 +94,7 @@ a { color: var(--accent); }
 .lg-mor.low { background: var(--bad-soft); color: var(--bad); }
 .lg-count { width: var(--w-count); background: var(--neutral-soft); color: var(--ink-2); }
 .lg-mor.na, .lg-count.na { background: var(--neutral-soft); color: var(--ink-3); font-weight: 400; }
-.lg-focus { flex: 1; min-width: 0; font-size: var(--fs-body); color: var(--accent); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-focus { flex: 1; min-width: 0; font-size: var(--fs-body); color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lg-focus.is-auto { color: var(--ink-3); font-weight: 400; }
 .lg-day.is-open .lg-focus { white-space: normal; }
 .lg-edit { flex: none; min-width: 84px; }
@@ -151,12 +153,17 @@ a { color: var(--accent); }
 /* ----- phone: rearranged, not shrunk. Focus gets its own line, the table becomes a list. ----- */
 @media (max-width: 640px) {
   #app { padding: 8px 12px 32px; }
-  .topbar { align-items: flex-start; }
-  #loaded-at { display: none; }
+  .topbar { align-items: flex-start; flex-wrap: wrap; }
+  #loaded-at:not(.is-bad) { display: none; }
+  .topbar-actions { white-space: normal; margin-left: auto; }
   .lg-day { padding: 12px 12px 4px; }
   .lg-head { flex-wrap: wrap; row-gap: 4px; }
-  .lg-date { min-width: 0; flex: 1; }
-  .lg-mor, .lg-count { width: auto; }
+  /* Row 1: date and the edit button. Row 2: morale and count. Row 3: focus. The date never shrinks. */
+  .lg-date { min-width: 0; flex: 1 0 auto; }
+  .lg-edit { order: 1; }
+  .lg-head::before { content: ""; order: 2; flex: 0 0 100%; height: 0; margin-top: -4px; }
+  .lg-mor, .lg-count { width: auto; order: 3; }
+  .lg-mor { margin-left: 22px; }
   .lg-focus { order: 5; flex: 0 0 100%; white-space: normal; padding-left: 22px; }
   .lg-edit { min-width: 0; }
   .lg-note, .lg-empty { margin-left: 0; padding-left: 0; }

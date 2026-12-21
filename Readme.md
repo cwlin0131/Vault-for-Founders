@@ -146,7 +146,7 @@ For detailed steps, see [setup-guide.md](en/setup-guide.md).
 dashboard/                    ← v2.1: local Daily Log page that reads your vault (no dependencies, no LLM API)
 ├── README.md                 ← How to run it, the daily file format, design principles
 ├── server.js, lib/, public/  ← The server, the daily parser and the page
-└── sample-vault/             ← One made-up week of daily notes, so it runs before any setup
+└── sample-vault/             ← Eight made-up days of daily notes, so it runs before any setup
 ```
 
 ---
@@ -201,3 +201,5 @@ The concept for this knowledge base was further shaped by [**Che-Yu Wu**](https:
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Free to use, modify, and commercialize with attribution:
 
 > Based on [Vault for Founders](https://github.com/cwlin0131/Vault-for-Founders) by CW Lin
+
+The code in [`dashboard/`](dashboard/) is licensed separately under the [MIT License](dashboard/LICENSE).

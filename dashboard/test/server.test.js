@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const http = require('http');
 const { createApp, HOST } = require('../server');
 
 let app, base, vault;
@@ -99,4 +100,26 @@ test('static files are served and nothing outside public/ is', async () => {
   assert.equal((await fetch(base + '/app.js')).status, 200);
   assert.equal((await fetch(base + '/..%2Fserver.js')).status, 404);
   assert.equal((await fetch(base + '/%2e%2e/config.json')).status, 404);
+});
+
+test('a request addressed to another host name is refused', async () => {
+  const status = await new Promise((resolve, reject) => {
+    const req = http.request({ host: HOST, port: app.address().port, path: '/api/log', headers: { Host: 'evil.example' } }, (res) => { res.resume(); resolve(res.statusCode); });
+    req.on('error', reject);
+    req.end();
+  });
+  assert.equal(status, 403);
+});
+
+test('a missing vault folder is reported apart from a missing daily folder', async () => {
+  const gone = createApp({ vaultPath: path.join(vault, 'no-such-vault'), dailyDir: 'daily', today: '2026-03-10' });
+  await new Promise((r) => gone.listen(0, HOST, r));
+  try {
+    const url = `http://${HOST}:${gone.address().port}`;
+    const log = await (await fetch(url + '/api/log')).json();
+    assert.equal(log.vaultFound, false);
+    assert.equal(log.vaultDirFound, false);
+    const r = await fetch(url + '/api/daily', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: '2026-03-10', content: 'x', baseSha: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' }) });
+    assert.equal(r.status, 404);
+  } finally { gone.close(); }
 });

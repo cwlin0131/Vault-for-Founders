@@ -148,7 +148,7 @@ Vault for Founders 是一套讓創業者從零建立 AI 知識庫的完整框架
 dashboard/                    ← v2.1：讀 vault 的本機 Daily Log 頁面（零依賴、不接 LLM API）
 ├── README.zh-TW.md           ← 怎麼啟動、daily 檔格式、設計原則
 ├── server.js、lib/、public/  ← 伺服器、daily 檔解析、頁面
-└── sample-vault/             ← 一週的虛構 daily，不用設定就能跑
+└── sample-vault/             ← 八天的虛構 daily，不用設定就能跑
 ```
 
 ---
@@ -206,3 +206,5 @@ CW Vault/
 本專案採用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。你可以自由使用、修改、商用，只要標註出處：
 
 > Based on [Vault for Founders](https://github.com/cwlin0131/Vault-for-Founders) by CW（林啟維）
+
+[`dashboard/`](../dashboard/) 裡的程式碼另外採用 [MIT 授權](../dashboard/LICENSE)。

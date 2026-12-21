@@ -22,7 +22,7 @@ cd dashboard
 node server.js
 ```
 
-Open http://127.0.0.1:4400. You are looking at the sample vault: one made-up week of a founder building scheduling software for vet clinics. The top card is today, and it is empty. Press **Write daily** to try the editor.
+Open http://127.0.0.1:4400. You are looking at the sample vault: eight made-up days of a founder building scheduling software for vet clinics. The top card is today, and it is empty. Press **Write daily** to try the editor.
 
 ## Point It at Your Vault
 
@@ -80,7 +80,7 @@ Thursday.
 | `- **Item**: what happened` or `- Item: what happened` | Item column and Status column |
 | `- Just one line` | The whole line as the item |
 | `- ⭐ ...` | The win of the day: sorted to the top and highlighted. The card's focus gets a ⭐ too |
-| `- ⏳ ...`, `- ⬜ ...`, `- ❌ ...` | In progress, not started, did not work out. No icon means ✅ done |
+| `- ⏳ ...`, `- ⬜ ...`, `- ❌ ...` | In progress, not started, did not work out. No icon means ✅ done. 🟡 and 🔴 are also kept as status icons |
 | `- [ ] ...`, `- [x] ...` | Same as ⬜ and ✅ |
 
 The first plain line under the header is shown as the day's note. Nested bullets, headings and code blocks are skipped, so you can keep details in the file without crowding the card. Wiki links such as `[[people/dana|Dana]]` are shown by name.
@@ -93,7 +93,7 @@ A ready-to-copy version is in [templates/daily.md](../en/templates/daily.md).
 - **Automatic refresh.** Every 30 seconds, and whenever you switch back to the tab, the page asks whether any daily file changed (name, modified time and size). Only a real change redraws the page, and it tells you which files changed. It never refreshes while the editor is open.
 - **Writing.** The editor sends a date, and the server maps it to exactly one file: `<vault>/<dailyDir>/YYYY-MM-DD.md`. No other path can be written. A day with no file opens with a template, and the file is created when you save.
 - **Conflict check.** When the editor opens a file it remembers a hash of the content. On save, the server compares that hash with the file on disk. If Obsidian or an agent changed the file in the meantime, the save is refused, nothing is overwritten, and you can load the latest version.
-- **Local only.** The server listens on `127.0.0.1`. Writes sent from any other website open in your browser are refused.
+- **Local only.** The server listens on `127.0.0.1`. Requests that address it by any other host name are refused, and so are writes sent from any other website open in your browser.
 - **Plain files.** A save is an ordinary file edit. It goes through whatever Git routine your vault already has.
 
 ## Design Principles
@@ -130,5 +130,10 @@ dashboard/
 ├── sample-vault/          ← Made-up data for the first run
 ├── test/                  ← Parser and server tests
 ├── tools/screenshot.js    ← Regenerates the images in docs/
-└── docs/                  ← screenshot.png and social.png
+├── docs/                  ← screenshot.png and social.png
+└── LICENSE                ← MIT
 ```
+
+## License
+
+The code in this folder is licensed under the [MIT License](LICENSE). The rest of the repo (docs and templates) stays under CC BY 4.0.

@@ -2,6 +2,7 @@
   "name": "vault-for-founders-dashboard",
   "version": "2.1.0",
   "private": true,
+  "license": "MIT",
   "description": "A local page that reads the daily files in your vault. Node only, no dependencies, no LLM API.",
   "engines": { "node": ">=18" },
   "scripts": {

@@ -1,5 +1,40 @@
 # Changelog
 
+## v2.1 · 2026/12/22
+
+The first piece of a dashboard on top of the vault. After months of writing a short daily note, the notes were all there but nobody was reading them back. This release adds a page that does.
+
+### New: Daily Log dashboard (`dashboard/`)
+
+- **One card per day**, collapsible. The header shows the date, morale, how many items are done and the day's focus. Items marked ⭐ sort to the top.
+- **Reads the vault directly.** A local Node server with no dependencies and no LLM API. Every request reads the daily files again; there is no database and no cache.
+- **Stays in sync.** Every 30 seconds, and when you switch back to the tab, it checks whether any daily file changed and redraws only then.
+- **Writes only daily files.** You can add and edit a day from the page. A day with no file opens with a template. The server maps a date to exactly one file, refuses everything else, and refuses a save when the file changed on disk after you opened it.
+- **Runs before any setup.** A sample vault with one made-up week of daily notes is included. Vault path, daily folder and port come from a config file.
+- **Tests and a screenshot script** are included (`npm test`, `npm run screenshot`).
+
+### Docs and templates
+
+- `templates/daily.md`: new template for the daily note (morale, focus, challenge, items), in English and 繁體中文.
+- `architecture.md`: new section "A Dashboard Is a Reader, Not a Second Source". The rule that the vault is never reformatted for the dashboard is the part worth copying even if you build your own.
+- README: screenshot at the top, dashboard added to the repo structure and tool stack.
+
+---
+
+## v2.1 · 2026/12/22（繁體中文摘要）
+
+架在 vault 上的 dashboard 的第一塊。每天寫一份簡短 daily 寫了幾個月，紀錄都在，卻沒有人回頭看。這一版補上一個會回頭看的頁面。
+
+- **Daily Log dashboard（`dashboard/`）**：一天一張卡、可收合，標題列有日期、morale、完成幾項、當天最重要的事，⭐ 項目置頂。
+- **直接讀 vault**：本機 Node、零依賴、不接 LLM API，每次請求重新讀檔，沒有資料庫也沒有快取。
+- **自動更新**：每 30 秒或切回分頁時檢查 daily 檔有沒有變，有變才重畫。
+- **只寫 daily 檔**：可以在頁面上新增和編輯當天的紀錄，沒有檔時帶範本。伺服器把日期對應到唯一的一個檔，其他路徑一律拒絕；檔案在你打開之後被別處改過，儲存會被擋下。
+- **不用設定就能跑**：附一份範例 vault（一週的虛構 daily）。Vault 路徑、daily 資料夾、port 都從設定檔讀。
+- **附測試與截圖腳本**（`npm test`、`npm run screenshot`）。
+- **文件與模板**：新增 `templates/daily.md`（中英文）；`architecture.md` 新增「Dashboard 是讀者，不是第二個正本」段；README 最上方放截圖，Repo 結構與工具鏈加入 dashboard。
+
+---
+
 ## v2.0 — 2026/07/05
 
 Everything in v2 comes from running this framework daily for about three months after the initial release. The vault behind it grew from a handful of files to 250+, and the parts that broke along the way became the upgrades below.

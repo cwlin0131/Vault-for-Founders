@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Log</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>📓 Daily Log</h1>
+      <span class="sub" id="source"></span>
+    </div>
+    <div class="topbar-actions">
+      <span class="sub" id="loaded-at"></span>
+      <button id="reload-btn" class="btn">Reload vault</button>
+    </div>
+  </header>
+
+  <div id="notice" class="notice hidden"></div>
+
+  <main id="log">
+    <div class="sk-card"><div class="sk-line w30"></div></div>
+    <div class="sk-card sk-tall"><div class="sk-line w30"></div><div class="sk-line w60"></div><div class="sk-line w40"></div><div class="sk-line w60"></div></div>
+    <div class="sk-card"><div class="sk-line w40"></div></div>
+    <div class="sk-card"><div class="sk-line w30"></div></div>
+  </main>
+</div>
+
+<div id="editor-overlay" class="overlay hidden">
+  <div class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="editor-head">
+      <div class="editor-title">
+        <b id="editor-title"></b>
+        <span id="editor-file" class="mono"></span>
+      </div>
+      <span id="editor-new" class="tag hidden">New file, created when you save</span>
+    </div>
+    <textarea id="editor-text" spellcheck="false" aria-label="Daily file content"></textarea>
+    <div class="editor-foot">
+      <div id="editor-msg" class="editor-msg"></div>
+      <div class="editor-actions" id="editor-actions">
+        <button id="editor-cancel" class="btn">Cancel</button>
+        <button id="editor-save" class="btn btn-primary">Save to vault</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -110,6 +110,21 @@ Root README          ← 只放結構；會堆疊的資料夾只留一行 pointe
 
 ---
 
+## Dashboard 是讀者，不是第二個正本（v2.1）
+
+Vault 裡每天都有一份 daily 之後，你會想一眼看完這一週。[dashboard/](../dashboard/README.zh-TW.md) 是第一塊：一個跑在自己電腦上的頁面，一天一張卡，顯示 morale、完成幾項、當天最重要的事。
+
+比頁面本身更重要的是這幾個設計決定：
+
+- **Vault 的寫法不為 dashboard 改，由 dashboard 去配合 vault。** Vault 是正本，給你和所有 agent 讀；dashboard 只是多一個讀者。某種寫法顯示不好時，在 dashboard 的解析程式加轉換，不要為了一個頁面回頭改 vault 的格式
+- **不接 LLM API、沒有資料庫。** 思考在 agent 那邊做，它寫 markdown；頁面每次請求都直接讀檔，所以不會跟 vault 對不上
+- **畫面上的每個字都追得回檔案。** 說不出某個數字來自哪個檔，它就不該出現在頁面上
+- **能不寫就不寫。** 頁面只能新增和編輯 `daily/YYYY-MM-DD.md`，每次儲存前都檢查衝突。Vault 裡其他東西的變動，由你或你的 agent 來做
+
+跟整體架構的關係：`memory/` 記決策，`projects/` 記進行中的工作，`daily/` 是架在兩者上面的一層薄索引：一天一份簡短紀錄，細節連出去。見 [templates/daily.md](templates/daily.md)。
+
+---
+
 ## Agent 啟動流程
 
 不管用什麼工具（Cowork、OpenClaw、Claude Code），Agent 每次啟動的閱讀順序都一樣：
@@ -131,4 +146,4 @@ Root README          ← 只放結構；會堆疊的資料夾只留一行 pointe
 
 ---
 
-*最後更新：2026/07/05（v2：索引分層、attention budget、多層防禦維護、實戰 patterns）*
+*最後更新：2026/12/22（v2.1：dashboard 是 vault 的讀者）*

@@ -22,7 +22,7 @@ cd dashboard
 node server.js
 ```
 
-打開 http://127.0.0.1:4400。你看到的是範例 vault：一位虛構創業者做獸醫診所排程軟體的八天。最上面那張卡是今天，還是空的，按 **Write daily** 可以試編輯器。
+打開 <http://127.0.0.1:4400>。你看到的是範例 vault：一位虛構創業者做獸醫診所排程軟體的八天。最上面那張卡是今天，還是空的，按 **Write daily** 可以試編輯器。
 
 ## 接到你自己的 Vault
 
@@ -117,7 +117,7 @@ npm test
 npm run screenshot
 ```
 
-用範例 vault 啟動 dashboard，操作無頭模式的 Chrome 或 Edge，輸出 `docs/screenshot.png`（寬 1280、2x）和 `docs/social.png`（1200x675）。需要 Node 22 以上。改版面時可以跑 `node tools/screenshot.js --check`，會在暫存資料夾輸出手機、筆電、桌機三種寬度的畫面。
+用範例 vault 啟動 dashboard，操作無頭模式的 Chrome 或 Edge，輸出 `docs/example.jpg`（同一個畫面、檔案較小的 JPEG）、`docs/screenshot.png`（寬 1280、2x）和 `docs/social.png`（1200x675）。需要 Node 22 以上。改版面時可以跑 `node tools/screenshot.js --check`，會在暫存資料夾輸出手機、筆電、桌機三種寬度的畫面。
 
 ## 檔案
 
@@ -130,7 +130,7 @@ dashboard/
 ├── sample-vault/          ← 第一次啟動用的假資料
 ├── test/                  ← 解析與伺服器測試
 ├── tools/screenshot.js    ← 重新產生 docs/ 裡的圖
-├── docs/                  ← screenshot.png、social.png
+├── docs/                  ← screenshot.png、social.png、example.jpg
 └── LICENSE                ← MIT
 ```
 

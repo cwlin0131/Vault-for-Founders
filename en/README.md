@@ -2,7 +2,7 @@
 
 [![Daily Log dashboard: one card per day with morale, how many items are done and the day's focus](../dashboard/docs/screenshot.png)](../dashboard/README.md)
 
-*New in v2.1: the [Daily Log dashboard](../dashboard/README.md), an optional add-on. The vault works without it. Your agent writes a short note every day, and this local page turns the notes into a log you can scan in ten seconds. The data shown is made up.*
+*New in v2.1: the [Daily Log dashboard](../dashboard/README.md), an optional add-on. The vault works fully without it. Your agent writes a short note every day, and this local page turns the notes into a log you can scan in ten seconds. The data shown is made up.*
 
 > By [CW Lin](https://portaly.cc/cwl), CEO & Founder of [Portaly](https://portaly.cc)
 > 
@@ -32,13 +32,15 @@ Vault for Founders is a framework for managing an AI Agent's knowledge base usin
 
 ### Vault Only, or Vault Plus the Dashboard
 
-**The vault is the whole framework. The dashboard is an add-on.** Steps 1 to 7 give the user a complete, working vault with nothing else installed. Nothing in the vault depends on the dashboard, so skipping it loses nothing, and it can be added on any later day without changing a single vault file.
+**The vault is the whole framework. The dashboard is an optional add-on.** Steps 1 to 7 give the user a complete, working vault with nothing else installed. Nothing in the vault depends on the dashboard, so skipping it loses nothing, and it can be added on any later day without changing a single vault file.
 
 Do not install the dashboard by default, and do not decide for the user. Show them the example first, then ask.
 
 **Show the example before building.** It uses made-up data that ships with this repo, so it works before the user has a vault and touches none of their files.
 
-- **Quickest, nothing to install:** show the user [the screenshot](../dashboard/docs/screenshot.png). It is the real page with the sample data: eight days of a fictional founder.
+- **Quickest, nothing to install:** show the user the picture below ([example.jpg](../dashboard/docs/example.jpg)). It is the real page with the sample data: eight days of a fictional founder, with "today" fixed on the last sample day. If you cannot show a local file, open or send this address: https://raw.githubusercontent.com/cwlin0131/Vault-for-Founders/main/dashboard/docs/example.jpg
+
+  ![The Daily Log example: eight days of a fictional founder. Two days are open, one with a starred win and one with a challenge.](../dashboard/docs/example.jpg)
 - **Better, if Node.js 18 or newer is on the user's computer:** run the live example and let them click around.
 
   ```bash
@@ -46,7 +48,7 @@ Do not install the dashboard by default, and do not decide for the user. Show th
   npm start
   ```
 
-  Then open http://127.0.0.1:4400. Have the user open a day, press **Write daily** on the top card and save a line, so they see both reading and writing. Whatever they write lands in `dashboard/sample-vault/`, not in their own notes. Stop the server when they are done.
+  Then open http://127.0.0.1:4400. Have the user open a day, press **Write daily** on the top card and save a line, so they see both reading and writing. Whatever they write lands in `dashboard/sample-vault/`, not in their own notes. When they are done, stop the server and delete the file they saved (`dashboard/sample-vault/daily/`, named with today's date), so the example stays as it shipped. In the live example the top card is the real today, so it starts empty.
 
 Tell the user in one or two sentences what they are looking at: each card is one daily note that their agent (you) or they would write, and the page only reads those notes. Then ask whether they want it.
 

@@ -29,6 +29,8 @@ const SHOTS = CHECK ? [
 ] : [
   { file: 'screenshot.png', width: 1280, scale: 2, open: ['2026-03-09', '2026-03-04'] },
   { file: 'social.png', width: 960, height: 540, scale: 1.25, open: ['2026-03-09'] },
+  // A lighter JPEG of the same page, shown in the README section that agents read.
+  { file: 'example.jpg', width: 1280, scale: 1.5, open: ['2026-03-09', '2026-03-04'] },
 ];
 
 function findBrowser() {
@@ -100,7 +102,7 @@ async function main() {
       const height = shot.height || await evaluate('Math.ceil(document.getElementById("log").getBoundingClientRect().bottom) + 24');
       if (!shot.height) await send('Emulation.setDeviceMetricsOverride', { ...metrics, height });
       await sleep(300);
-      const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: shot.width, height, scale: 1 } });
+      const { data } = await send('Page.captureScreenshot', { ...(shot.file.endsWith('.jpg') ? { format: 'jpeg', quality: 88 } : { format: 'png' }), captureBeyondViewport: true, clip: { x: 0, y: 0, width: shot.width, height, scale: 1 } });
       const file = path.join(OUT, shot.file);
       fs.writeFileSync(file, Buffer.from(data, 'base64'));
       console.log(`${shot.file}  ${Math.round(shot.width * shot.scale)}x${Math.round(height * shot.scale)}  ${Math.round(fs.statSync(file).size / 1024)} KB`);

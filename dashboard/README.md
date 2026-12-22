@@ -117,7 +117,7 @@ Covers the daily parser (`test/daily-parser.test.js`) and the server running aga
 npm run screenshot
 ```
 
-Starts the dashboard on the sample vault, drives headless Chrome or Edge, and writes `docs/screenshot.png` (1280 wide at 2x) and `docs/social.png` (1200x675). Needs Node 22 or newer. Run `node tools/screenshot.js --check` to get phone, laptop and desktop shots in a temp folder when you change the layout.
+Starts the dashboard on the sample vault, drives headless Chrome or Edge, and writes `docs/example.jpg` (the same page as a lighter JPEG), `docs/screenshot.png` (1280 wide at 2x) and `docs/social.png` (1200x675). Needs Node 22 or newer. Run `node tools/screenshot.js --check` to get phone, laptop and desktop shots in a temp folder when you change the layout.
 
 ## Files
 
@@ -130,7 +130,7 @@ dashboard/
 ├── sample-vault/          ← Made-up data for the first run
 ├── test/                  ← Parser and server tests
 ├── tools/screenshot.js    ← Regenerates the images in docs/
-├── docs/                  ← screenshot.png and social.png
+├── docs/                  ← screenshot.png, social.png and example.jpg
 └── LICENSE                ← MIT
 ```
 

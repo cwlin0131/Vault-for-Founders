@@ -1,8 +1,6 @@
 # Vault for Founders：打造合夥人等級的 AI Agent
 
-[![Daily Log dashboard：一天一張卡，標題列有 morale、完成幾項、當天最重要的事](../dashboard/docs/screenshot.png)](../dashboard/README.zh-TW.md)
-
-*v2.1 新增：[Daily Log dashboard](../dashboard/README.zh-TW.md)，選用的附加功能，不裝也能完整使用 vault。Agent 每天寫一份簡短的 daily，這個跑在自己電腦上的頁面把它們變成十秒內掃得完的紀錄。圖中是虛構的範例資料。*
+*v2.1 新增：[Daily Log dashboard](../dashboard/README.zh-TW.md)，選用的附加功能，不裝也能完整使用 vault。Agent 每天寫一份簡短的 daily，這個跑在自己電腦上的頁面把它們變成十秒內掃得完的紀錄。*
 
 > 作者：[CW 林啟維](https://portaly.cc/cwl)，[Portaly](https://portaly.cc) CEO & Founder
 > 

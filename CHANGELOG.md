@@ -20,7 +20,7 @@ The first piece of a dashboard on top of the vault. After months of writing a sh
 
 - `templates/daily.md`: new template for the daily note (morale, focus, challenge, items), in English and 繁體中文.
 - `architecture.md`: new section "A Dashboard Is a Reader, Not a Second Source". The rule that the vault is never reformatted for the dashboard is the part worth copying even if you build your own.
-- README: screenshot at the top, dashboard added to the repo structure and tool stack.
+- README: example image in the section for agents, dashboard added to the repo structure and tool stack.
 
 ---
 
@@ -36,7 +36,7 @@ The first piece of a dashboard on top of the vault. After months of writing a sh
 - **是附加功能，不是必要條件**：不裝 dashboard，vault 一樣完整可用。README 寫了給 agent 的判斷條件：什麼情況建議裝、什麼情況只裝 vault。
 - **附測試與截圖腳本**（`npm test`、`npm run screenshot`）。
 - **程式碼採用 MIT 授權**：`dashboard/` 是 MIT，文件與模板維持 CC BY 4.0。
-- **文件與模板**：新增 `templates/daily.md`（中英文）；`architecture.md` 新增「Dashboard 是讀者，不是第二個正本」段；README 最上方放截圖，Repo 結構與工具鏈加入 dashboard。
+- **文件與模板**：新增 `templates/daily.md`（中英文）；`architecture.md` 新增「Dashboard 是讀者，不是第二個正本」段；README 給 agent 的段落放範例圖，Repo 結構與工具鏈加入 dashboard。
 
 ---
 

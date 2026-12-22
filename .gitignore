@@ -15,3 +15,8 @@ desktop.ini
 *~
 .vscode/
 .idea/
+
+# Dashboard: personal settings and dependencies stay local
+dashboard/config.local.json
+node_modules/
+*.tmp

@@ -1,0 +1,6 @@
+{
+  "vaultPath": "./sample-vault",
+  "dailyDir": "daily",
+  "dailyTemplate": "",
+  "port": 4400
+}

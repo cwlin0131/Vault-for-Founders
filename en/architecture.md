@@ -110,6 +110,21 @@ Patterns that weren't in the original design but earned their place:
 
 ---
 
+## A Dashboard Is a Reader, Not a Second Source (v2.1)
+
+Once the vault holds a daily note for every day, you will want to see the week at a glance. [dashboard/](../dashboard/README.md) is the first piece of that: a local page that shows one card per day with morale, how much got done and the day's focus.
+
+The design decisions matter more than the page itself:
+
+- **The vault is not written for the dashboard. The dashboard adapts to the vault.** The vault is the source of truth, read by you and by every agent. A dashboard is one more reader. When a way of writing does not display well, add a conversion in the dashboard's parser. Do not reformat the vault to please a page
+- **No LLM API, no database.** The thinking happens in your agent, which writes markdown. The page reads the files on every request, so it cannot drift from the vault
+- **Everything on screen traces back to a file.** If you cannot name the file a number came from, it should not be on the page
+- **Write as little as possible.** The page can create and edit `daily/YYYY-MM-DD.md` and nothing else, and it checks for conflicts before every save. Everything else in the vault changes through you or your agent
+
+Where this fits with the rest of the architecture: `memory/` records decisions, `projects/` records work in flight, and `daily/` is the thin index over both: one short note per day that links out to the details. See [templates/daily.md](templates/daily.md).
+
+---
+
 ## Agent Startup Sequence
 
 Regardless of the tool (Cowork, OpenClaw, Claude Code), the Agent follows the same reading order on every startup:
@@ -131,4 +146,4 @@ Another difference: the Agent isn't just a memory store. It's a cofounder. The p
 
 ---
 
-*Last updated: 2026/07/05 (v2: index layering, attention budget, layered-defense maintenance, daily-use patterns)*
+*Last updated: 2026/12/22 (v2.1: dashboard as a reader of the vault)*

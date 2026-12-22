@@ -1,8 +1,6 @@
 # Vault for Founders: Build a Cofounder-Level AI Agent
 
-[![Daily Log dashboard: one card per day with morale, how many items are done and the day's focus](../dashboard/docs/screenshot.png)](../dashboard/README.md)
-
-*New in v2.1: the [Daily Log dashboard](../dashboard/README.md), an optional add-on. The vault works fully without it. Your agent writes a short note every day, and this local page turns the notes into a log you can scan in ten seconds. The data shown is made up.*
+*New in v2.1: the [Daily Log dashboard](../dashboard/README.md), an optional add-on. The vault works fully without it. Your agent writes a short note every day, and this local page turns the notes into a log you can scan in ten seconds.*
 
 > By [CW Lin](https://portaly.cc/cwl), CEO & Founder of [Portaly](https://portaly.cc)
 > 

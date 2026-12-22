@@ -6,7 +6,7 @@
 
 A local page that turns the daily files in your vault into a log you can scan in ten seconds: one card per day, with your morale, how much got done, and the one thing that mattered most.
 
-It is the first piece of a dashboard that sits on top of a Vault for Founders vault. Your agent writes the daily files. This page reads them.
+It is an optional add-on to a Vault for Founders vault, and the first piece of a dashboard that sits on top of it. The vault works fully without it. Your agent writes the daily files. This page reads them.
 
 - **Local and small.** One Node process, no dependencies, no build step, no account.
 - **No LLM API.** The thinking happens in your agent. It writes markdown, and this page shows it.

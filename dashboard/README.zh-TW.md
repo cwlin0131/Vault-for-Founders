@@ -6,7 +6,7 @@
 
 一個跑在自己電腦上的頁面，把 vault 裡的 daily 檔變成十秒內掃得完的紀錄：一天一張卡，看得到 morale、完成幾項、當天最重要的一件事。
 
-這是架在 Vault for Founders 上的 dashboard 的第一塊。Agent 負責寫 daily 檔，這個頁面負責讀。
+這是 Vault for Founders 選用的附加功能，也是架在 vault 上的 dashboard 的第一塊。不裝它，vault 一樣可以完整使用。Agent 負責寫 daily 檔，這個頁面負責讀。
 
 - **本機、很小**：一個 Node 程式，零依賴，不用 build，不用帳號。
 - **不接任何 LLM API**：思考在你的 agent 那邊做，它寫 markdown，這個頁面只負責顯示。

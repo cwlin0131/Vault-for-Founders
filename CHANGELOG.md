@@ -12,6 +12,7 @@ The first piece of a dashboard on top of the vault. After months of writing a sh
 - **Local only.** The server listens on 127.0.0.1 and refuses requests that address it by any other host name.
 - **Writes only daily files.** You can add and edit a day from the page. A day with no file opens with a template. The server maps a date to exactly one file, refuses everything else, and refuses a save when the file changed on disk after you opened it.
 - **Runs before any setup.** A sample vault with eight made-up days of daily notes is included. Vault path, daily folder and port come from a config file.
+- **An add-on, not a requirement.** The vault works fully without it. The README now gives agents the conditions for when to suggest it and when to stay with the vault only.
 - **Tests and a screenshot script** are included (`npm test`, `npm run screenshot`).
 - **MIT license for the code.** `dashboard/` is MIT. The docs and templates stay under CC BY 4.0.
 
@@ -32,6 +33,7 @@ The first piece of a dashboard on top of the vault. After months of writing a sh
 - **自動更新**：每 30 秒或切回分頁時檢查 daily 檔有沒有變，有變才重畫。
 - **只寫 daily 檔**：可以在頁面上新增和編輯任何一天的紀錄，沒有檔時帶模板。伺服器把日期對應到唯一的一個檔，其他路徑一律拒絕；檔案在你打開之後被別處改過，儲存會被擋下。
 - **不用設定就能跑**：附一份範例 vault（八天的虛構 daily）。Vault 路徑、daily 資料夾、port 都從設定檔讀。
+- **是附加功能，不是必要條件**：不裝 dashboard，vault 一樣完整可用。README 寫了給 agent 的判斷條件：什麼情況建議裝、什麼情況只裝 vault。
 - **附測試與截圖腳本**（`npm test`、`npm run screenshot`）。
 - **程式碼採用 MIT 授權**：`dashboard/` 是 MIT，文件與模板維持 CC BY 4.0。
 - **文件與模板**：新增 `templates/daily.md`（中英文）；`architecture.md` 新增「Dashboard 是讀者，不是第二個正本」段；README 最上方放截圖，Repo 結構與工具鏈加入 dashboard。

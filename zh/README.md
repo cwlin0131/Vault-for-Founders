@@ -1,10 +1,10 @@
-# Vault for Founders — 打造合夥人等級的 AI Agent
+# Vault for Founders：打造合夥人等級的 AI Agent
 
 [![Daily Log dashboard：一天一張卡，標題列有 morale、完成幾項、當天最重要的事](../dashboard/docs/screenshot.png)](../dashboard/README.zh-TW.md)
 
 *v2.1 新增：[Daily Log dashboard](../dashboard/README.zh-TW.md)，選用的附加功能，不裝也能完整使用 vault。Agent 每天寫一份簡短的 daily，這個跑在自己電腦上的頁面把它們變成十秒內掃得完的紀錄。圖中是虛構的範例資料。*
 
-> 作者：[CW 林啟維](portaly.cc/cwl) — [Portaly](https://portaly.cc) CEO & Founder
+> 作者：[CW 林啟維](https://portaly.cc/cwl)，[Portaly](https://portaly.cc) CEO & Founder
 > 
 > ==**這份文件可以直接丟給任何 AI 讀！**== 
 > 
@@ -101,7 +101,7 @@ Vault for Founders 是一套讓創業者從零建立 AI 知識庫的完整框架
 
 ## 為什麼要建自己的 Vault
 
-![Founder's Vault — Before and After](../vault-zh01.png)
+![Founder's Vault: Before and After](../vault-zh01.png)
 
 在未來的世界裡，我們會跟 AI 討論越來越多事情：產品策略、市場判斷、財務規劃、人事決策。這些對話會累積出大量的 context、個人知識、獨家資料。能不能有效管理這些知識，會是你能否隨著 AI 一起 scale 的最大關鍵。
 
@@ -126,7 +126,7 @@ Vault for Founders 是一套讓創業者從零建立 AI 知識庫的完整框架
 
 ## 為什麼用 Obsidian + Git
 
-![Founder's Vault Structure — 創業者的 AI 金庫架構](../vault-zh02.png)
+![Founder's Vault Structure：創業者的 AI 金庫架構](../vault-zh02.png)
 
 創辦人的決策脈絡散落在 Notion、Slack、你的腦袋裡，每次跟 AI 對話都要重新講一遍。Vault 把這些結構化，讓 AI 每次都能帶著完整記憶上線。
 
@@ -177,10 +177,10 @@ Vault for Founders 是一套讓創業者從零建立 AI 知識庫的完整框架
     ├── after-action.md       ← 收官流程模板
     ├── cowork-instructions.md ← Cowork Global Instructions 設定模板（含強制規則段）
     ├── openclaw-instructions.md ← OpenClaw Global Instructions 模板（限定寫入範圍 + 自動載入行為）
-    ├── vault-audit.md         ← Vault audit SOP 模板（第三道防禦——定期索引完整性檢查）
+    ├── vault-audit.md         ← Vault audit SOP 模板（第三道防禦：定期索引完整性檢查）
     ├── git-workflow.md       ← Day-2 git 操作 SOP（日常同步、換電腦、衝突救火）
     ├── voice-and-tone.md     ← 對外公開文稿的語言規則模板（避免 AI 味）
-    ├── decision-style.md     ← Identity 模板 — 你怎麼決策、在哪卡住（討論流程設計）
+    ├── decision-style.md     ← Identity 模板：你怎麼決策、在哪卡住（討論流程設計）
     ├── daily.md              ← 每日紀錄模板（morale、focus、challenge、條列項目）
     ├── gitattributes.md      ← .gitattributes 設定檔模板（多機同步用）
     └── gitignore.md          ← .gitignore 設定檔模板（忽略 .obsidian/ 等本機檔）
@@ -225,7 +225,7 @@ CW Vault/
 | [Obsidian](https://obsidian.md) | 寫筆記、管理 Vault |
 | [Obsidian Git](https://github.com/Vinzent03/obsidian-git) 外掛 | 自動同步到 GitHub |
 | [Claude Cowork](https://claude.ai) | 在電腦前時讀寫 Vault |
-| OpenClaw | Coding agent，限定寫入範圍 —— 見 [openclaw-instructions.md](templates/openclaw-instructions.md) |
+| OpenClaw | Coding agent，限定寫入範圍，見 [openclaw-instructions.md](templates/openclaw-instructions.md) |
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | 開發者用的 CLI agent（選用） |
 | [Daily Log dashboard](../dashboard/README.zh-TW.md) | 顯示每日紀錄的本機頁面：morale、完成幾項、當天最重要的事（選用） |
 

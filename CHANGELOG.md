@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.1.1 · 2026/12/23
+
+Small follow-ups to the dashboard add-on, all about trying it before installing it.
+
+- **A one-file example.** `dashboard/example.html` is the page with the sample data inside. Download it and open it with a double click. No Node, no server, read-only.
+- **Other languages.** The page ships in English. The README now tells agents to ask the user which language they want and to translate the page for them, and `dashboard/README.md` lists the four files that hold visible text. A Chinese example image is included (`dashboard/docs/example.zh-TW.jpg`).
+- **Lighter README.** The full-size screenshot no longer sits at the top. The example image is in the section for agents.
+
+---
+
+## v2.1.1 · 2026/12/23（繁體中文摘要）
+
+Dashboard 附加功能的小幅補強，重點都在「裝之前先看得到」。
+
+- **單一檔案的範例**：`dashboard/example.html` 是內含範例資料的頁面，下載後點兩下就能開。不用 Node、不用伺服器，只能看不能存。
+- **其他語言**：頁面內附的是英文。README 現在請 agent 問使用者要什麼語言、並幫他把頁面翻過去；`dashboard/README.zh-TW.md` 列出人看得到的字在哪四個檔。附一張中文介面的範例圖（`dashboard/docs/example.zh-TW.jpg`）。
+- **README 變輕**：最上方不再放整張大截圖，範例圖放在給 agent 的段落。
+
+---
+
 ## v2.1 · 2026/12/22
 
 The first piece of a dashboard on top of the vault. After months of writing a short daily note, the notes were all there but nobody was reading them back. This release adds a page that does.
@@ -13,7 +33,6 @@ The first piece of a dashboard on top of the vault. After months of writing a sh
 - **Writes only daily files.** You can add and edit a day from the page. A day with no file opens with a template. The server maps a date to exactly one file, refuses everything else, and refuses a save when the file changed on disk after you opened it.
 - **Runs before any setup.** A sample vault with eight made-up days of daily notes is included. Vault path, daily folder and port come from a config file.
 - **An add-on, not a requirement.** The vault works fully without it. The README now gives agents the conditions for when to suggest it and when to stay with the vault only.
-- **A one-file example.** `dashboard/example.html` is the page with the sample data inside. Download it and open it with a double click, before installing anything.
 - **Tests and a screenshot script** are included (`npm test`, `npm run screenshot`).
 - **MIT license for the code.** `dashboard/` is MIT. The docs and templates stay under CC BY 4.0.
 
@@ -35,7 +54,6 @@ The first piece of a dashboard on top of the vault. After months of writing a sh
 - **只寫 daily 檔**：可以在頁面上新增和編輯任何一天的紀錄，沒有檔時帶模板。伺服器把日期對應到唯一的一個檔，其他路徑一律拒絕；檔案在你打開之後被別處改過，儲存會被擋下。
 - **不用設定就能跑**：附一份範例 vault（八天的虛構 daily）。Vault 路徑、daily 資料夾、port 都從設定檔讀。
 - **是附加功能，不是必要條件**：不裝 dashboard，vault 一樣完整可用。README 寫了給 agent 的判斷條件：什麼情況建議裝、什麼情況只裝 vault。
-- **單一檔案的範例**：`dashboard/example.html` 是內含範例資料的頁面，下載後點兩下就能開，什麼都不用裝。
 - **附測試與截圖腳本**（`npm test`、`npm run screenshot`）。
 - **程式碼採用 MIT 授權**：`dashboard/` 是 MIT，文件與模板維持 CC BY 4.0。
 - **文件與模板**：新增 `templates/daily.md`（中英文）；`architecture.md` 新增「Dashboard 是讀者，不是第二個正本」段；README 給 agent 的段落放範例圖，Repo 結構與工具鏈加入 dashboard。

@@ -2,7 +2,9 @@
 
 # Daily Log Dashboard（每日紀錄）
 
-![Daily Log：一天一張卡，標題列有 morale、完成幾項、當天最重要的事。圖中展開兩天，⭐ 的重要完成排在最上面，challenge 列在最下面。](docs/screenshot.png)
+![Daily Log：一天一張卡，標題列有 morale、完成幾項、當天最重要的事。圖中展開兩天，⭐ 的重要完成排在最上面，challenge 列在最下面。](docs/example.zh-TW.jpg)
+
+*圖中是把介面翻成中文後的樣子，資料是虛構的。內附的介面是英文，怎麼換語言見下方「其他語言」。*
 
 一個跑在自己電腦上的頁面，把 vault 裡的 daily 檔變成十秒內掃得完的紀錄：一天一張卡，看得到 morale、完成幾項、當天最重要的一件事。
 
@@ -151,7 +153,7 @@ dashboard/
 ├── sample-vault/          ← 第一次啟動用的假資料
 ├── test/                  ← 解析與伺服器測試
 ├── tools/screenshot.js    ← 重新產生 docs/ 裡的圖
-├── docs/                  ← screenshot.png、social.png、example.jpg
+├── docs/                  ← screenshot.png、social.png、example.jpg、example.zh-TW.jpg（中文介面的範例圖）
 └── LICENSE                ← MIT
 ```
 

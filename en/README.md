@@ -36,7 +36,7 @@ Do not install the dashboard by default, and do not decide for the user. Show th
 
 **Show the example before building.** It uses made-up data that ships with this repo, so it works before the user has a vault and touches none of their files.
 
-- **Quickest, nothing to install:** show the user the picture below ([example.jpg](../dashboard/docs/example.jpg)). It is the real page with the sample data: eight days of a fictional founder, with "today" fixed on the last sample day. If you cannot show a local file, open or send this address: https://raw.githubusercontent.com/cwlin0131/Vault-for-Founders/main/dashboard/docs/example.jpg
+- **Quickest, nothing to install:** open [example.html](../dashboard/example.html) in a browser. It is one file. If the repo is already on the computer, double-click it. If not, open the file's page on GitHub, press "Download raw file", then double-click it. It shows the real page with the sample data inside: eight days of a fictional founder. It is read-only and needs no server. The picture below shows the live version of the same page, which also has Edit buttons.
 
   ![The Daily Log example: eight days of a fictional founder. Two days are open, one with a starred win and one with a challenge.](../dashboard/docs/example.jpg)
 - **Better, if Node.js 18 or newer is on the user's computer:** run the live example and let them click around.
@@ -46,7 +46,7 @@ Do not install the dashboard by default, and do not decide for the user. Show th
   npm start
   ```
 
-  Then open http://127.0.0.1:4400. Have the user open a day, press **Write daily** on the top card and save a line, so they see both reading and writing. Whatever they write lands in `dashboard/sample-vault/`, not in their own notes. When they are done, stop the server and delete the file they saved (`dashboard/sample-vault/daily/`, named with today's date), so the example stays as it shipped. In the live example the top card is the real today, so it starts empty.
+  Then open http://127.0.0.1:4400. This one can also write. Have the user open a day, press **Write daily** on the top card and save a line, so they see both reading and writing. Whatever they write lands in `dashboard/sample-vault/`, not in their own notes. When they are done, stop the server and delete the file they saved (`dashboard/sample-vault/daily/`, named with today's date), so the example stays as it shipped. In the live example the top card is the real today, so it starts empty.
 
 Tell the user in one or two sentences what they are looking at: each card is one daily note that their agent (you) or they would write, and the page only reads those notes. Then ask whether they want it.
 

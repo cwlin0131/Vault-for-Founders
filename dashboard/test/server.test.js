@@ -123,3 +123,10 @@ test('a missing vault folder is reported apart from a missing daily folder', asy
     assert.equal(r.status, 404);
   } finally { gone.close(); }
 });
+
+test('example.html is up to date with the page and the sample vault', () => {
+  const { build, OUT } = require('../tools/build-example');
+  const onDisk = fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(onDisk, build(), 'run: npm run example');
+  assert.ok(!/\bsrc="app\.js"|href="style\.css"/.test(onDisk), 'the example is one self-contained file');
+});

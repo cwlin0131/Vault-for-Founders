@@ -154,7 +154,7 @@ a { color: var(--accent); }
 @media (max-width: 640px) {
   #app { padding: 8px 12px 32px; }
   .topbar { align-items: flex-start; flex-wrap: wrap; }
-  #loaded-at:not(.is-bad) { display: none; }
+  body:not(.is-example) #loaded-at:not(.is-bad) { display: none; }
   .topbar-actions { white-space: normal; margin-left: auto; }
   .lg-day { padding: 12px 12px 4px; }
   .lg-head { flex-wrap: wrap; row-gap: 4px; }

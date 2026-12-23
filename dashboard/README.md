@@ -15,7 +15,9 @@ It is an optional add-on to a Vault for Founders vault, and the first piece of a
 
 ## Quick Start
 
-You need [Node.js](https://nodejs.org) 18 or newer.
+Just want a look first? Open [example.html](example.html) in a browser. It is one file with the sample data inside. It needs no Node and no server, and it is read-only.
+
+To run the real thing, you need [Node.js](https://nodejs.org) 18 or newer.
 
 ```
 cd dashboard
@@ -111,13 +113,16 @@ npm test
 
 Covers the daily parser (`test/daily-parser.test.js`) and the server running against a throwaway copy of the sample vault: reading, saving, the conflict check, the write whitelist and line endings (`test/server.test.js`).
 
-## Regenerating the Screenshots
+## Regenerating the Screenshots and the Example
 
 ```
 npm run screenshot
+npm run example
 ```
 
-Starts the dashboard on the sample vault, drives headless Chrome or Edge, and writes `docs/example.jpg` (the same page as a lighter JPEG), `docs/screenshot.png` (1280 wide at 2x) and `docs/social.png` (1200x675). Needs Node 22 or newer. Run `node tools/screenshot.js --check` to get phone, laptop and desktop shots in a temp folder when you change the layout.
+`npm run example` rebuilds `example.html` from the page and the sample vault. Run it after changing either one; `npm test` fails when the file is out of date.
+
+`npm run screenshot` starts the dashboard on the sample vault, drives headless Chrome or Edge, and writes `docs/example.jpg` (the same page as a lighter JPEG), `docs/screenshot.png` (1280 wide at 2x) and `docs/social.png` (1200x675). Needs Node 22 or newer. Run `node tools/screenshot.js --check` to get phone, laptop and desktop shots in a temp folder when you change the layout.
 
 ## Files
 
@@ -126,6 +131,7 @@ dashboard/
 ├── server.js              ← The server: config, read, write whitelist, conflict check
 ├── lib/daily-parser.js    ← Daily file parser (pure functions)
 ├── public/                ← The page: index.html, app.js, style.css
+├── example.html           ← The page with the sample data inside. Open it with a double click, no server
 ├── config.json            ← Defaults. Put your own settings in config.local.json
 ├── sample-vault/          ← Made-up data for the first run
 ├── test/                  ← Parser and server tests

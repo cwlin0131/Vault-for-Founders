@@ -105,6 +105,21 @@ A ready-to-copy version is in [templates/daily.md](../en/templates/daily.md).
 3. **Everything on screen traces back to a file.** For every number and every line you should be able to name the file it came from. The page never invents a summary.
 4. **Write as little as possible.** One folder, one file-name pattern, a conflict check on every save. Anything else in the vault changes through you or your agent, not through a button.
 
+## Other Languages
+
+The page ships in English only. Daily notes in any language already work: the page shows what is written, and the parser accepts the full-width colon (`：`) between an item and its status.
+
+To put the page itself into another language, translate the text in the user's copy. This is meant as a job for the user's agent. Everything a person can see is in four places:
+
+| File | What is in it |
+|---|---|
+| `public/index.html` | Page title, **Reload vault**, the editor's buttons and its "New file" tag, `<html lang>` |
+| `public/app.js` | Weekday and month names (`WD`, `MONTHS`), the date format in `dayLabel`, card labels (`morale`, `done`, `Today`, `Edit`, `Write daily`, `Item`, `Status`, `Challenge`), notices, toasts and editor messages |
+| `server.js` | Error messages the page can show, such as the conflict message |
+| `lib/daily-parser.js` | `DEFAULT_TEMPLATE`, the text a new daily note starts with. Keep the field names (`date`, `morale`, `focus`, `challenge`) in English: the parser reads them |
+
+Translate the strings only; leave class names, ids and field names alone. Then run `npm run example` and `npm test`, open the page at phone and desktop width, and check that longer words still fit in the card header. If a label is too long for its chip, widen `--w-date`, `--w-mor` or `--w-count` at the top of `public/style.css`.
+
 ## Tests
 
 ```

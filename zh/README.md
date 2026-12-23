@@ -8,7 +8,7 @@
 > 
 > 它會根據內容回答你的問題，也會帶你走過完整的安裝與設定流程。
 >
-> **v2.1** · 最後更新：2026/12/22 · [版本紀錄](../CHANGELOG.md)。v2 把三個月每天實戰的經驗濃縮成三個升級：索引分層、attention budget、多層防禦維護。v2.1 新增 [Daily Log dashboard](../dashboard/README.zh-TW.md)：一個跑在自己電腦上、直接讀 vault 裡 daily 檔的頁面。
+> **v2.1.1** · 最後更新：2026/12/23 · [版本紀錄](../CHANGELOG.md)。v2 把三個月每天實戰的經驗濃縮成三個升級：索引分層、attention budget、多層防禦維護。v2.1 新增 [Daily Log dashboard](../dashboard/README.zh-TW.md)：一個跑在自己電腦上、直接讀 vault 裡 daily 檔的頁面。
 
 <img src="../hero-dark.svg" alt="Vault 的運行方式：founder 的原始 context 流進 Cub 這座 vault，每個 session 帶著完整記憶開始，收官後把新記憶寫回。">
 
@@ -40,9 +40,9 @@ Vault for Founders 是一套用 Obsidian + Git 管理 AI Agent 知識庫的架�
 
 **建置之前先給他看範例。** 範例用的是這個 repo 內附的虛構資料，所以使用者還沒有 vault 也能看，而且不會動到他任何檔案。
 
-- **最快、什麼都不用裝：** 用瀏覽器打開 [example.html](../dashboard/example.html)。它只有一個檔。Repo 已經在電腦上就直接點兩下；還沒有的話，到 GitHub 這個檔的頁面按「Download raw file」，下載後點兩下。裡面是真實的頁面加上範例資料：一位虛構創業者的八天。它只能看、不能存，也不需要啟動任何伺服器。下面這張圖是實際跑起來的版本，多了 Edit 按鈕。
+- **最快、什麼都不用裝：** 用瀏覽器打開 [example.html](../dashboard/example.html)。它只有一個檔。Repo 已經在電腦上就直接點兩下；還沒有的話，到 GitHub 這個檔的頁面按「Download raw file」，下載後點兩下。裡面是真實的頁面加上範例資料：一位虛構創業者的八天。它只能看、不能存，也不需要啟動任何伺服器。下面這張圖是實際跑起來、並且已經翻成中文的版本，多了編輯按鈕。Repo 內附的介面是英文，要中文的話由你幫使用者翻（見下方「問使用者要什麼語言」）。
 
-  ![Daily Log 範例：一位虛構創業者的八天。圖中展開兩天，一天有 ⭐ 重要完成，一天有 challenge。](../dashboard/docs/example.jpg)
+  ![Daily Log 範例：一位虛構創業者的八天。圖中展開兩天，一天有 ⭐ 重要完成，一天有 challenge。](../dashboard/docs/example.zh-TW.jpg)
 - **更好的做法，使用者電腦上有 Node.js 18 以上時：** 把範例跑起來，讓他自己點。
 
   ```bash

@@ -6,7 +6,7 @@
 > 
 > **You can hand this entire document to any AI and it will guide you through setup.**
 >
-> **v2.1** · Last updated: 2026/12/22 · [Changelog](../CHANGELOG.md). v2 distills three months of daily use into three upgrades: index layering, attention budget, and layered-defense maintenance. v2.1 adds the [Daily Log dashboard](../dashboard/README.md), a local page that reads the daily notes in your vault.
+> **v2.1.1** · Last updated: 2026/12/23 · [Changelog](../CHANGELOG.md). v2 distills three months of daily use into three upgrades: index layering, attention budget, and layered-defense maintenance. v2.1 adds the [Daily Log dashboard](../dashboard/README.md), a local page that reads the daily notes in your vault.
 
 ---
 

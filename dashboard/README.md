@@ -151,7 +151,7 @@ dashboard/
 ├── sample-vault/          ← Made-up data for the first run
 ├── test/                  ← Parser and server tests
 ├── tools/screenshot.js    ← Regenerates the images in docs/
-├── docs/                  ← screenshot.png, social.png and example.jpg
+├── docs/                  ← screenshot.png, social.png, example.jpg and example.zh-TW.jpg (the page translated into Chinese)
 └── LICENSE                ← MIT
 ```
 

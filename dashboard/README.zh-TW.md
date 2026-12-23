@@ -105,6 +105,21 @@ challenge: []
 3. **畫面上的每個字都追得回檔案。** 每個數字、每一條紀錄，都說得出來自哪個檔。頁面不會自己生出摘要。
 4. **能不寫就不寫。** 一個資料夾、一種檔名、每次儲存都檢查衝突。Vault 裡其他東西的變動，由你或你的 agent 來做，不是靠一顆按鈕。
 
+## 其他語言
+
+頁面本身只有英文版。Daily 用任何語言寫都已經可以用：頁面會原樣顯示，項目和狀態之間用全形冒號（`：`）也讀得懂。
+
+要把頁面本身換成別的語言，就翻譯使用者那一份裡的文字。這件事是設計給使用者的 agent 做的。人看得到的字都在這四個地方：
+
+| 檔案 | 裡面有什麼 |
+|---|---|
+| `public/index.html` | 頁面標題、**Reload vault**、編輯器的按鈕和「New file」標籤、`<html lang>` |
+| `public/app.js` | 星期和月份名稱（`WD`、`MONTHS`）、`dayLabel` 裡的日期格式、卡片上的字（`morale`、`done`、`Today`、`Edit`、`Write daily`、`Item`、`Status`、`Challenge`）、提示、通知和編輯器訊息 |
+| `server.js` | 頁面可能顯示的錯誤訊息，例如衝突訊息 |
+| `lib/daily-parser.js` | `DEFAULT_TEMPLATE`，新的一天開頭帶的文字。欄位名稱（`date`、`morale`、`focus`、`challenge`）保留英文，解析程式靠它們讀 |
+
+只翻字串，class 名稱、id、欄位名稱都不要動。翻完跑 `npm run example` 和 `npm test`，用手機和桌機寬度各開一次頁面，確認比較長的字在卡片標題列還放得下。標籤的字太長放不進去的話，調寬 `public/style.css` 最上面的 `--w-date`、`--w-mor` 或 `--w-count`。
+
 ## 測試
 
 ```

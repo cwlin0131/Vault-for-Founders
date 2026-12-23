@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "screenshot": "node tools/screenshot.js"
+    "screenshot": "node tools/screenshot.js",
+    "example": "node tools/build-example.js"
   }
 }

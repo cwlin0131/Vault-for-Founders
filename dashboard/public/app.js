@@ -7,6 +7,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const PAGE = 30; // days drawn at first; the rest come with "Show earlier days"
 const OPEN_KEY = 'daily-log-open';
 
+// example.html carries its data inside the file and has no server: it shows the page, read-only.
+const EXAMPLE = window.DAILY_LOG_EXAMPLE || null;
+
 const S = { data: null, stamp: null, limit: PAGE, busy: false, loadedAt: '', fails: 0 };
 
 // ---------- helpers ----------
@@ -104,10 +107,12 @@ function dayCard(d, today, open) {
   }
   head.appendChild(focus);
 
-  const btn = el('button', 'btn btn-sm lg-edit', d.hasDaily ? 'Edit' : 'Write daily');
-  btn.onclick = (ev) => { ev.stopPropagation(); openEditor(d.date); };
-  btn.onkeydown = (ev) => ev.stopPropagation();
-  head.appendChild(btn);
+  if (!EXAMPLE) {
+    const btn = el('button', 'btn btn-sm lg-edit', d.hasDaily ? 'Edit' : 'Write daily');
+    btn.onclick = (ev) => { ev.stopPropagation(); openEditor(d.date); };
+    btn.onkeydown = (ev) => ev.stopPropagation();
+    head.appendChild(btn);
+  }
   sec.appendChild(head);
 
   const body = el('div', 'lg-body');
@@ -185,11 +190,17 @@ function render() {
 }
 
 async function load() {
-  S.data = await api('/api/log');
+  S.data = EXAMPLE || await api('/api/log');
   S.stamp = S.data.stamp;
   render();
   document.body.classList.remove('is-loading');
   document.body.dataset.ready = '1';
+  if (EXAMPLE) {
+    document.body.classList.add('is-example');
+    $('#reload-btn').classList.add('hidden');
+    $('#loaded-at').textContent = 'Example with made-up data. Read-only.';
+    return;
+  }
   S.loadedAt = new Date().toLocaleTimeString([], { hour12: false });
   serverOk();
 }
@@ -219,7 +230,7 @@ function changedFiles(before, after) {
 }
 
 async function checkVault(auto) {
-  if (S.busy || !S.data) return;
+  if (EXAMPLE || S.busy || !S.data) return;
   S.busy = true;
   const btn = $('#reload-btn');
   if (!auto) btn.disabled = true;
@@ -355,7 +366,7 @@ document.addEventListener('keydown', (ev) => {
 // Back button while the editor is open: close it, unless there is unsaved text (then stay and ask).
 window.addEventListener('popstate', () => {
   const m = location.hash.match(/^#edit\/(\d{4}-\d{2}-\d{2})$/);
-  if (m && !editorOpen()) return openEditor(m[1], true);
+  if (m && !editorOpen() && !EXAMPLE) return openEditor(m[1], true);
   if (!m && editorOpen()) {
     if (dirty()) { history.pushState({ editor: E.date }, '', '#edit/' + E.date); return setMode('confirm', 'You have unsaved changes.'); }
     closeEditor(false);
@@ -367,7 +378,7 @@ window.addEventListener('beforeunload', (ev) => { if (editorOpen() && dirty()) e
 
 load().then(() => {
   const m = location.hash.match(/^#edit\/(\d{4}-\d{2}-\d{2})$/);
-  if (m) openEditor(m[1], true);
+  if (m && !EXAMPLE) openEditor(m[1], true);
 }).catch((e) => {
   document.body.classList.remove('is-loading');
   $('#log').innerHTML = '';

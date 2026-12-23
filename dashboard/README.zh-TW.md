@@ -15,7 +15,9 @@
 
 ## 快速開始
 
-需要 [Node.js](https://nodejs.org) 18 以上。
+只想先看一眼？用瀏覽器打開 [example.html](example.html)。它只有一個檔、內含範例資料，不用 Node、不用伺服器，只能看不能存。
+
+要跑真正的版本，需要 [Node.js](https://nodejs.org) 18 以上。
 
 ```
 cd dashboard
@@ -111,13 +113,16 @@ npm test
 
 涵蓋 daily 檔解析（`test/daily-parser.test.js`），以及用範例 vault 的暫存副本實際跑伺服器：讀取、儲存、衝突偵測、寫入白名單、換行符號（`test/server.test.js`）。
 
-## 重新產生截圖
+## 重新產生截圖與範例頁
 
 ```
 npm run screenshot
+npm run example
 ```
 
-用範例 vault 啟動 dashboard，操作無頭模式的 Chrome 或 Edge，輸出 `docs/example.jpg`（同一個畫面、檔案較小的 JPEG）、`docs/screenshot.png`（寬 1280、2x）和 `docs/social.png`（1200x675）。需要 Node 22 以上。改版面時可以跑 `node tools/screenshot.js --check`，會在暫存資料夾輸出手機、筆電、桌機三種寬度的畫面。
+`npm run example` 會用頁面和範例 vault 重新產生 `example.html`。改了其中任何一個就要重跑；沒重跑的話 `npm test` 會失敗。
+
+`npm run screenshot` 會用範例 vault 啟動 dashboard，操作無頭模式的 Chrome 或 Edge，輸出 `docs/example.jpg`（同一個畫面、檔案較小的 JPEG）、`docs/screenshot.png`（寬 1280、2x）和 `docs/social.png`（1200x675）。需要 Node 22 以上。改版面時可以跑 `node tools/screenshot.js --check`，會在暫存資料夾輸出手機、筆電、桌機三種寬度的畫面。
 
 ## 檔案
 
@@ -126,6 +131,7 @@ dashboard/
 ├── server.js              ← 伺服器：設定、讀取、寫入白名單、衝突偵測
 ├── lib/daily-parser.js    ← Daily 檔解析（純函式）
 ├── public/                ← 頁面：index.html、app.js、style.css
+├── example.html           ← 內含範例資料的頁面，點兩下就能開，不用伺服器
 ├── config.json            ← 預設值。自己的設定放 config.local.json
 ├── sample-vault/          ← 第一次啟動用的假資料
 ├── test/                  ← 解析與伺服器測試

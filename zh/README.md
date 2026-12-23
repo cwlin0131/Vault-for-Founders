@@ -40,7 +40,7 @@ Vault for Founders 是一套用 Obsidian + Git 管理 AI Agent 知識庫的架�
 
 **建置之前先給他看範例。** 範例用的是這個 repo 內附的虛構資料，所以使用者還沒有 vault 也能看，而且不會動到他任何檔案。
 
-- **最快、什麼都不用裝：** 給使用者看下面這張圖（[example.jpg](../dashboard/docs/example.jpg)）。它就是真實的頁面配上範例資料：一位虛構創業者的八天，圖裡把「今天」固定在範例的最後一天。沒辦法直接顯示本機檔案的話，打開或傳這個網址：https://raw.githubusercontent.com/cwlin0131/Vault-for-Founders/main/dashboard/docs/example.jpg
+- **最快、什麼都不用裝：** 用瀏覽器打開 [example.html](../dashboard/example.html)。它只有一個檔。Repo 已經在電腦上就直接點兩下；還沒有的話，到 GitHub 這個檔的頁面按「Download raw file」，下載後點兩下。裡面是真實的頁面加上範例資料：一位虛構創業者的八天。它只能看、不能存，也不需要啟動任何伺服器。下面這張圖是實際跑起來的版本，多了 Edit 按鈕。
 
   ![Daily Log 範例：一位虛構創業者的八天。圖中展開兩天，一天有 ⭐ 重要完成，一天有 challenge。](../dashboard/docs/example.jpg)
 - **更好的做法，使用者電腦上有 Node.js 18 以上時：** 把範例跑起來，讓他自己點。
@@ -50,7 +50,7 @@ Vault for Founders 是一套用 Obsidian + Git 管理 AI Agent 知識庫的架�
   npm start
   ```
 
-  然後打開 <http://127.0.0.1:4400>。請使用者展開其中一天，再按最上面那張卡的 **Write daily**、存一行字，讓他同時看到讀和寫。他寫的內容會存進 `dashboard/sample-vault/`，不會進到他自己的筆記。看完把伺服器停掉，並刪掉他剛才存的那個檔（在 `dashboard/sample-vault/daily/`，檔名是今天的日期），讓範例維持原樣。實際跑起來時，最上面那張卡是真正的今天，所以一開始是空的。
+  然後打開 <http://127.0.0.1:4400>。這個版本可以寫入。請使用者展開其中一天，再按最上面那張卡的 **Write daily**、存一行字，讓他同時看到讀和寫。他寫的內容會存進 `dashboard/sample-vault/`，不會進到他自己的筆記。看完把伺服器停掉，並刪掉他剛才存的那個檔（在 `dashboard/sample-vault/daily/`，檔名是今天的日期），讓範例維持原樣。實際跑起來時，最上面那張卡是真正的今天，所以一開始是空的。
 
 用一兩句話告訴使用者他看到的是什麼：每張卡是一份 daily，由他的 agent（也就是你）或他自己寫，這個頁面只負責讀。然後問他要不要。
 
